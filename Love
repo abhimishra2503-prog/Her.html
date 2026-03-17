@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Mrs Mishra ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: black;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+h1 {
+  font-size: 2.5em;
+}
+
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  color: red;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+  <h1>Hey… Mrs Mishra ❤️</h1>
+  <p>This is only for you.</p>
+  <button onclick="enter()">Enter</button>
+</div>
+
+<div class="container hidden" id="main">
+  <h1>Hey Abhiruchi ❤️</h1>
+  <p>Before anything… just take a breath.</p>
+  <button onclick="reveal()">Click when ready</button>
+
+  <div id="message" class="hidden">
+    <p style="font-size:1.5em; max-width:500px; margin:auto;">
+      I tried to ignore this…  
+      I really did.  
+      But the truth is…  
+
+      I like you.  
+      A lot more than I planned. ❤️  
+
+      And yeah…  
+      maybe in my head,  
+      you were always *Mrs Mishra*.  
+    </p>
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function enter() {
+  let pass = prompt("Enter the secret word 👀");
+  if(pass && pass === "YOU'REDAMNMINE") {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("main").classList.remove("hidden");
+    document.getElementById("music").play();
+  } else {
+    alert("Wrong… but try again 😉");
+  }
+}
+
+function reveal() {
+  document.getElementById("message").style.display = "block";
+}
+
+// Floating hearts
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.innerHTML = "❤️";
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}, 300);
+</script>
+
+</body>
+</html>
